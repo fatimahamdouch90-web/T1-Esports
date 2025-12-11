@@ -1,0 +1,12 @@
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 5px #870a0a, 0 0 0px #8b0c0c;
+  }
+  50% {
+    text-shadow: 0 0 10px #ed2828, 0 0 40px #ce2121;
+  }
+}
+
+.animate-glow {
+  animation: glow 1.5s infinite alternate;
+}
