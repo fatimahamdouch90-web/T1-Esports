@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export default function Navbar() {
   return (
-    <nav style={styles.nav}>
+    <nav style={styles.nav} className="relative z-[999]">
       <Link to="/" className="flex items-center  w-16">
               <img src="./assets/T1Logo.png" className=" h-[150px]"/>
         </Link>

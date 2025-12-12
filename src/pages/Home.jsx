@@ -1,32 +1,57 @@
 import { useRef } from "react";
-import "./styles.css"; // Make sure to import the CSS
+import "./styles.css";
+import PlayersSection from "../components/PlayersSection";
+import { HyperText } from "../../@/components/ui/hyper-text";
 
 export default function Home() {
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
 
   return (
-    <div style={styles.container}>
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: `linear-gradient(hsl(0, 0%, 30%) 1px, transparent 1px),
-                            linear-gradient(90deg, hsl(0, 0%, 30%) 1px, transparent 1px) bg-url(./assets/background(2).jpg)`,
-          backgroundSize: "100px 80px",
-        }}
-      />
-      <h1
-        ref={titleRef}
-        style={styles.title}
-        className="font-orbitron text-5xl animate-glow"
-      >
-        THE LEGENDS
-      </h1>
-      <p ref={subtitleRef} style={styles.subtitle} className=" animate-glow mt-3.5 mr-[300px]">
-        Champions of 
-      </p>
-      <p className="ml-[400px] mt-[-27px] animate-glow">E-Sports</p>
-    </div>
+    <>
+      <div style={styles.container} className="relative overflow-hidden">
+
+        <video
+          className="absolute inset-0 w-full h-full object-cover brightness-75"
+          src="/assets/bgVideo.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+        />
+
+        <div className="absolute inset-0 bg-black/40" />
+
+        <div
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: `
+              linear-gradient(hsl(0, 0%, 30%) 1px, transparent 1px),
+              linear-gradient(90deg, hsl(0, 0%, 30%) 1px, transparent 1px)
+            `,
+            backgroundSize: "100px 80px",
+          }}
+        />
+
+        <h1
+          ref={titleRef}
+          style={styles.title}
+          className="animate-glow z-10 relative"
+        >
+          
+        </h1>
+
+        <p
+          ref={subtitleRef}
+          style={styles.subtitle}
+          className="animate-glow z-10 relative"
+        >
+          
+        </p>
+      </div>
+
+      <PlayersSection />
+    </>
   );
 }
 
@@ -38,18 +63,18 @@ const styles = {
     justifyContent: "center",
     alignItems: "center",
     color: "white",
-    backgroundSize: "cover",
-    marginTop: "-170px",
-    backgroundImage: "url(./assets/T1banner.png)",
-    backgroundrepeat: "no-repeat",
+    position: "relative",
+    marginTop: "-180px",
   },
   title: {
     color: "white",
-    fontSize: "6rem",
-    marginTop: "-200px",
+    fontSize: "80px",
+    marginTop: "-90px",
+    marginright: "20px",
   },
   subtitle: {
-    fontSize: "1.2rem",
+    fontSize: "1.5rem",
     color: "white",
+    marginTop: "40px",
   },
 };
