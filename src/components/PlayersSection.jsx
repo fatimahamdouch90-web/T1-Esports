@@ -48,6 +48,18 @@ const players = [
     image:
       "https://i.pinimg.com/736x/62/7b/f1/627bf1a45cee18c1935b2e1c855474b6.jpg",
   },
+
+  {
+    id: 5,
+    name: "Doran",
+    realNameEn: "Choi Hyeon-jun",
+    realNameKr: "최현준",
+    roleEn: "Top Laner",
+    roleKr: "탑 라이너",
+    game: "League of Legends",
+    image:
+      "https://i.pinimg.com/1200x/a5/29/6c/a5296c91f20712f8e011f1f477eb4014.jpg",
+  },
 ];
 
 export default function PlayersSection() {
@@ -72,12 +84,15 @@ export default function PlayersSection() {
         </AnimatedSection>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mx-16">
           {players.map((player, i) => (
             <PlayerCard
               key={player.id}
               delay={i * 0.1}
               {...player}
+              className={
+                i >= 3 ? "md:col-span-3 md:w-1/2 mx-auto" : ""
+              }
             />
           ))}
         </div>
