@@ -65,9 +65,8 @@ function Games() {
   
   return (
     <div>
-      <h1 className='text-4xl text-white text-center mt-[-50px] '>Games</h1>
       <section className="py-24 bg-[#000000]  relative overflow-hidden ">
-        <h1 className='text-4xl text-white text-center mt-[-60px] '>Games</h1>
+      <h2 className="font-orbitron text-4xl md:text-5xl font-bold text-center my-28">Games</h2>
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-white ">
             {games.map((game, index) => (

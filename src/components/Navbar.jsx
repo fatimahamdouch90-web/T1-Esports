@@ -2,40 +2,27 @@ import { Link } from "react-router-dom";
 
 export default function Navbar() {
   return (
-    <nav style={styles.nav} className="relative z-[999]">
-      <Link to="/" className="flex items-center  w-16">
-              <img src="./assets/T1Logo.png" className=" h-[150px]"/>
-        </Link>
-
-      <div style={styles.links}>
-        <Link to="/">Home</Link>
-        <Link to="/teams">Teams</Link>
-        <Link to="/career">Career</Link>
-        <Link to="/about">About</Link>
-      </div>
+    <nav className="absolute top-0 left-0 w-full z-[999] px-6  flex items-center justify-between pointer-events-auto">
       
-      <div>
-        <button className="bg-[#730606] rounded-2xl p-2">Join Us</button>
+      <Link to="/" className="flex items-center w-16">
+        <img
+          src="/assets/T1Logo.png"
+          className="h-[120px]"
+          alt="T1 Logo"
+        />
+      </Link>
+
+      <div className="flex gap-6 text-white font-medium">
+        <Link to="/" className="hover:text-red-500 transition">Home</Link>
+        <Link to="/teams" className="hover:text-red-500 transition">Teams</Link>
+        <Link to="/career" className="hover:text-red-500 transition">Career</Link>
+        <Link to="/about" className="hover:text-red-500 transition">About</Link>
       </div>
+
+      <button className="bg-[#730606]/90 hover:bg-[#8c0a0a] transition rounded-xl px-4 py-2 text-white">
+        Join Us
+      </button>
+
     </nav>
   );
 }
-
-const styles = {
-  nav: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    padding: "10px 40px",
-    color: "white",
-    marginTop: "-40px",
-  },
-  logo: {
-    color: "#FF0033",
-    margin: 0,
-  },
-  links: {
-    display: "flex",
-    gap: "20px",
-  },
-};
