@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import Games from "../components/Games";
 
 export default function About() {
   const [flipped, setFlipped] = useState(null);
@@ -64,12 +65,6 @@ export default function About() {
                 whileHover={{ scale: 1.3, color: "#a855f7" }}
                 animate={{
                   y: [0, -2, 2, -2, 2, 0],
-                }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 1.5,
-                  repeatType: "loop",
-                  delay: index * 0.05,
                 }}
               >
                 {char}
@@ -191,27 +186,7 @@ export default function About() {
       {/* =======================
           SECTION 4 – GAMES
       ======================= */}
-      <section className="py-32 px-10 bg-[#3a0000]">
-        <motion.h2 className="text-4xl text-center mb-20 tracking-widest">
-          OUR GAMES
-        </motion.h2>
-
-        <div className="flex flex-wrap justify-center gap-12">
-          {["LoL", "Valorant", "PUBG", "Fortnite"].map((game, i) => (
-            <motion.div
-              key={i}
-              whileHover={{ scale: 1.15, rotate: 2 }}
-              transition={{ duration: 0.3 }}
-              className="w-56 h-56 bg-[#2a0000] rounded-xl flex flex-col items-center justify-center border border-purple-600 shadow-lg"
-            >
-              <div className="w-24 h-24 bg-purple-700 rounded-full mb-4">
-                {/* مكان صورة اللعبة */}
-              </div>
-              <span className="text-lg">{game}</span>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+      <Games />
 
       {/* =======================
           SECTION 5 – GOALS + FOOTER ICONS
