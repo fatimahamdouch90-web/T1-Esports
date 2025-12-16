@@ -73,7 +73,7 @@ function Games() {
               <AnimatedSection key={game.id} delay={index * 0.1}>
                 <motion.div
                   whileHover={{ y: -10 }}
-                  className="group relative h-96 rounded-lg overflow-hidden border border-border hover:border-[red] transition-all duration-500"
+                  className="group relative cursor-target h-96 rounded-lg overflow-hidden border border-border hover:border-[red] transition-all duration-500"
                     
                 >
                   <div className="absolute inset-0">
