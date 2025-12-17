@@ -214,7 +214,7 @@ const Teams = () => {
                       className="relative aspect-[3/4] bg-secondary rounded-lg border border-border overflow-hidden group"
                       style={{ perspective: '1000px' }}
                     >
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"/>
                       <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
                         <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-4 border border-primary">
                           <span className="font-orbitron text-lg font-bold text-primary">

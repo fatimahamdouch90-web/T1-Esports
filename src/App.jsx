@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Teams from "./pages/Teams";
 import Career from "./pages/Career";
 import About from "./pages/About";
+import BackgroundMusic from "./components/BackgroundMusic";
 import TargetCursor from './components/TargetCursor';
 import { LanguageProvider } from "./contexts/LanguageContext.tsx";
 
@@ -11,6 +12,7 @@ function App() {
   return (
     <LanguageProvider>
       <Router>
+        <BackgroundMusic />
         <TargetCursor 
           spinDuration={2}
           hideDefaultCursor={true}
