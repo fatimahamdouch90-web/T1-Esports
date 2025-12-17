@@ -99,14 +99,14 @@ if (navbar) {
 
         <div ref={contentRef} className="intro-content second-banner">
           <img
-            src="/assets/T1BannerLogo.png"
-            className="intro-logo"
+            src="/assets/HeroBg.png"
+            className="intro-banner"
             alt="Logo"
           />
-          <h1 className="intro-title">World Champions</h1>
+          {/* <h1 className="intro-title">World Champions</h1>
           <p className="intro-subtitle">
             Built for legends.
-          </p>
+          </p> */}
         </div>
       </section>
 

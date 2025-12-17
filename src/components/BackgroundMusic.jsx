@@ -10,7 +10,7 @@ export default function BackgroundMusic() {
 
     if (!audio) return;
 
-    audio.volume = 0.3; // adjust volume here
+    audio.volume = 0.3;
 
     // Autoplay policy workaround (wait for user interaction)
     const enableAudio = () => {
