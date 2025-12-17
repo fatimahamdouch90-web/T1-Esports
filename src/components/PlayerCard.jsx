@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import AnimatedSection from "./AnimatedSection";
+import AnimatedSection from "../../@/components/AnimatedSection";
 import { useLanguage } from "../contexts/LanguageContext";
 
 export default function PlayerCard({
@@ -18,7 +18,7 @@ export default function PlayerCard({
     <AnimatedSection delay={delay}>
       <motion.div
         whileHover={{ y: -10 }}
-        className="group relative rounded-lg overflow-hidden border border-border hover:border-[red] transition-all duration-500"
+        className="group relative cursor-target rounded-lg overflow-hidden border border-border hover:border-[red] transition-all duration-500"
       >
         {/* Player Image */}
         <div className="relative h-64 ">

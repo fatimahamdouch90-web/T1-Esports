@@ -1,13 +1,65 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef,  useState } from "react";
 import { FaCrown, FaTrophy, FaMedal, FaAward } from "react-icons/fa";
 import CountUp from "react-countup";
 import gsap from "gsap/all";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { motion } from "framer-motion";
+
+
+
+
+
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
+
 function Career() {
+
+const [showFakerVideo, setShowFakerVideo] = useState(false);
+const fakerImgRef = useRef(null);
+const fakerVideoRef = useRef(null);
+
+const handleFakerClick = () => {
+  setShowFakerVideo(true);
+
+  const tl = gsap.timeline();
+
+  tl.fromTo(
+    fakerImgRef.current,
+    { scale: 1 },
+    { scale: 1.2, duration: 0.6, ease: "power3.out" }
+  ).fromTo(
+    fakerVideoRef.current,
+    { opacity: 0, scale: 0.95 },
+    { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" },
+    "-=0.4"
+  );
+};
+
+const handleCloseVideo = () => {
+  const tl = gsap.timeline({
+    onComplete: () => setShowFakerVideo(false),
+  });
+
+  tl.to(fakerVideoRef.current, {
+    opacity: 0,
+    scale: 0.95,
+    duration: 0.4,
+    ease: "power2.in",
+  }).to(
+    fakerImgRef.current,
+    {
+      scale: 1,
+      opacity: 1,
+      duration: 0.4,
+      ease: "power2.out",
+    },
+    "-=0.2"
+  );
+};
+
+
   const achievements = [
     {
       year: "2013",
@@ -127,7 +179,7 @@ function Career() {
   return (
     <div className="bg-black">
       <div className="text-white py-20 px-4 mt-[100px]">
-    <h1 className="text-4xl text-center font-bold">
+    <h1  className="text-4xl text-center font-bold">
       A Dynasty Of <span className="text-[#870a0a]">Champions</span>
     </h1>
     <p className="mt-4 text-center px-[200px]">
@@ -162,9 +214,37 @@ function Career() {
 
   {/* FAKER SECTION */}
   <div className="mt-[-100px] px-4 text-white flex ">
-    <div className="mx-auto w-80 hover:scale-105 transition mt-[-100px]">
-      <img src="./assets/faker.png" alt="Faker" />
-    </div>
+    <div className="mx-auto w-80 mt-[-100px] relative overflow-hidden">
+
+  <img
+    ref={fakerImgRef}
+    src="./assets/faker.png"
+    alt="Faker"
+    onClick={handleFakerClick}
+    className="w-full hover:scale-105 transition cursor-pointer"
+  />
+
+  {showFakerVideo && (
+    <>
+      <video
+        ref={fakerVideoRef}
+        src="./assets/faker.mp4"   // 🔴 بدّلي path حسب الفيديو ديالك
+        autoPlay
+        controls
+        className="absolute inset-0 w-full h-full object-cover rounded-lg"
+      />
+
+      {/* ❌ CLOSE BUTTON */}
+      <button
+        onClick={handleCloseVideo}
+        className="absolute top-3 right-3 z-20 bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center hover:bg-red-600 transition"
+      >
+        ✕
+      </button>
+    </>
+  )}
+</div>
+
 
     <div className="text-center mt-6">
       <h2 className="text-2xl font-bold">
