@@ -1,5 +1,5 @@
 import PlayerCard from "./PlayerCard";
-import AnimatedSection from "./AnimatedSection";
+import AnimatedSection from "../../@/components/AnimatedSection";
 import { useLanguage } from "../contexts/LanguageContext";
 
 

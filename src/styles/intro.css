@@ -43,16 +43,18 @@
     width: 3200vw;
     max-width: 3200vw;
     margin-right: 575rem;
-    margin-top: 1500rem;
+    margin-top: 600rem;
   }
   
   /* TEXT */
   .intro-title {
     margin-top: -500rem;
     font-size: 400rem;
+    white-space: nowrap;
   }
   
   .intro-subtitle {
+    white-space: nowrap;
     margin-top: -100rem;
     font-size: 200rem;
     color: #ccc;

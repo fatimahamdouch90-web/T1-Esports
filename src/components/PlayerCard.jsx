@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import AnimatedSection from "./AnimatedSection";
+import AnimatedSection from "../../@/components/AnimatedSection";
 import { useLanguage } from "../contexts/LanguageContext";
 
 export default function PlayerCard({

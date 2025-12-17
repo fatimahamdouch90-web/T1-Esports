@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Play, Trophy, Users, Calendar } from 'lucide-react';
-import AnimatedSection from '../components/AnimatedSection';
+import AnimatedSection from '../../@/components/AnimatedSection';
 import { useLanguage } from "../contexts/LanguageContext";
 
 const games = [
