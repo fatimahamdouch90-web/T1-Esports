@@ -7,6 +7,8 @@ import About from "./pages/About";
 import BackgroundMusic from "./components/BackgroundMusic";
 import TargetCursor from './components/TargetCursor';
 import { LanguageProvider } from "./contexts/LanguageContext.tsx";
+import Footer from "./components/Footer";
+
 
 function App() {
   return (
@@ -25,6 +27,7 @@ function App() {
           <Route path="/career" element={<Career />} />
           <Route path="/about" element={<About />} />
         </Routes>
+        <Footer/>
       </Router>
     </LanguageProvider>
   );
