@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight, Users, Trophy, Calendar } from 'lucide-react';
-import TiltedCard from '../components/TiltedCard';
 import Layout from '../../@/components/Layout';
 import AnimatedSection from '../../@/components/AnimatedSection';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -203,7 +202,7 @@ const Teams = () => {
 
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 hover:text-red-600">
                   {activeTeam.players.map((player, index) => (
-                    <motion.div
+                    <AnimatedSection
                       key={player.name}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -236,7 +235,7 @@ const Teams = () => {
                       >
                         {player.role}
                       </p>
-                    </motion.div>
+                    </AnimatedSection>
                   ))}
                 </div>
 
@@ -244,12 +243,7 @@ const Teams = () => {
 
 
               {/* Achievements */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="mt-16"
-              >
+              <AnimatedSection>
                 <h3 className="font-orbitron text-2xl font-bold mb-8 text-yellow-600">
                   {t('about.achievements')}
                 </h3>
@@ -267,7 +261,7 @@ const Teams = () => {
                     </motion.div>
                   ))}
                 </div>
-              </motion.div>
+              </AnimatedSection>
             </div>
           </motion.div>
         )}

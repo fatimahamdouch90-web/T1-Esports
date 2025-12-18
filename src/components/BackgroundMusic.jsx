@@ -49,7 +49,7 @@ export default function BackgroundMusic() {
       {/* Music Toggle Button */}
       <button
         onClick={toggleMusic}
-        className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-black/70 border border-red-600 text-white hover:bg-red-600 transition"
+        className="fixed bottom-6 right-6 z-999 p-3 rounded-full bg-black/70 border border-red-600 text-white hover:bg-red-600 transition"
         aria-label="Toggle background music"
       >
         {isPlaying ? <Volume2 size={20} /> : <VolumeX size={20} />}
