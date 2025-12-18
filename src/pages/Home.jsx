@@ -21,29 +21,11 @@ export default function Home() {
     const container = containerRef.current;
     const video = videoRef.current;
     const content = contentRef.current;
-    const navbar = document.getElementById("main-navbar");
-
-if (navbar) {
-  gsap.fromTo(
-    navbar,
-    { opacity: 0, x: 60 },
-    {
-      opacity: 1,
-      x: 0,
-      duration: 0.6,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: content, // second banner
-        start: "top center",
-        toggleActions: "play none none reverse",
-      },
-    }
-  );
-}
   
     if (!container || !video || !content) return;
   
     const ctx = gsap.context(() => {
+      // VIDEO SETUP
       video.currentTime = 0;
       video.play().catch(() => {});
   
@@ -55,6 +37,7 @@ if (navbar) {
         transformOrigin: "50% 50%",
       });
   
+      // INTRO PIN + SCRUB
       gsap.timeline({
         scrollTrigger: {
           trigger: container,
@@ -75,10 +58,12 @@ if (navbar) {
         y: -200,
         ease: "power3.inOut",
       }, 0);
+      
     }, container);
   
     return () => ctx.revert();
   }, [isLoaded]);
+  
   
 
   return (

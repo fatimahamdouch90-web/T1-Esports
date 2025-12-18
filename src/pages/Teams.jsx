@@ -244,7 +244,7 @@ const Teams = () => {
 
               {/* Achievements */}
               <AnimatedSection>
-                <h3 className="font-orbitron text-2xl font-bold mb-8 text-yellow-600">
+                <h3 className="font-orbitron text-2xl font-bold mb-8 text-yellow-600 pt-16">
                   {t('about.achievements')}
                 </h3>
                 <div className="flex flex-wrap gap-4">
