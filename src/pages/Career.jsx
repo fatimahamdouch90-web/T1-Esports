@@ -8,9 +8,6 @@ import { motion } from "framer-motion";
 
 
 
-
-
-
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
 

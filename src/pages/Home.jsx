@@ -73,7 +73,7 @@ export default function Home() {
         <video
           ref={videoRef}
           className="intro-video"
-          src="/assets/bgVideo.mp4"
+          src="/assets/bannerVd.mp4"
           muted
           autoPlay
           loop
