@@ -1,57 +1,123 @@
+/* ================= DOCK OUTER ================= */
 .dock-outer {
   margin: 0 0.5rem;
   display: flex;
   max-width: 100%;
-  align-items: center;
+  align-items: flex-end;
+  pointer-events: auto;
 }
 
+/* ================= DOCK PANEL ================= */
 .dock-panel {
-  position: absolute;
-  bottom: 0.5rem;
+  position: fixed;
+  bottom: 1.2rem;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: flex-end;
-  width: fit-content;
   gap: 1rem;
-  border-radius: 1rem;
-  background-color: #250505;
-  border: 1px solid #310707;
-  padding: 0 0.5rem 0.5rem;
+
+  padding: 0.6rem 0.8rem;
+  border-radius: 1.25rem;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(25, 5, 5, 0.95),
+      rgba(10, 0, 0, 0.95)
+    );
+
+  border: 1px solid rgba(255, 0, 0, 0.25);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    inset 0 0 30px rgba(255, 0, 0, 0.15);
+
+  backdrop-filter: blur(10px);
+  z-index: 100;
 }
 
+/* ================= DOCK ITEM ================= */
 .dock-item {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  background-color: #350404;
-  border: 1px solid #222;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #1a0303,
+      #0b0000
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
   box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    0 6px 14px rgba(0, 0, 0, 0.6),
+    inset 0 0 12px rgba(255, 0, 0, 0.12);
+
   cursor: pointer;
   outline: none;
+
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
 }
 
+/* Hover glow */
+.dock-item:hover {
+  border-color: rgba(255, 0, 0, 0.6);
+  box-shadow:
+    0 10px 30px rgba(255, 0, 0, 0.35),
+    inset 0 0 18px rgba(255, 0, 0, 0.35);
+}
+
+/* ================= DOCK ICON ================= */
 .dock-icon {
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #f5f5f5;
+  font-size: 1.4rem;
+  transition: color 0.3s ease;
 }
 
+.dock-item:hover .dock-icon {
+  color: #ff2d2d;
+}
+
+/* ================= LABEL ================= */
 .dock-label {
   position: absolute;
-  top: -1.5rem;
+  top: -2.2rem;
   left: 50%;
-  width: fit-content;
-  white-space: pre;
-  border-radius: 0.375rem;
-  border: 1px solid #222;
-  background-color: #060010;
-  padding: 0.125rem 0.5rem;
-  font-size: 0.75rem;
-  color: #fff;
   transform: translateX(-50%);
+
+  padding: 0.3rem 0.75rem;
+  border-radius: 0.5rem;
+
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  background:
+    linear-gradient(
+      180deg,
+      #120000,
+      #050000
+    );
+
+  border: 1px solid rgba(255, 0, 0, 0.5);
+  color: #fff;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.7),
+    inset 0 0 10px rgba(255, 0, 0, 0.25);
+
+  pointer-events: none;
+  white-space: nowrap;
 }

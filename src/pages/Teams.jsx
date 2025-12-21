@@ -254,7 +254,7 @@ const Teams = () => {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.5 + index * 0.1 }}
-                      className="flex items-center gap-3 px-6 py-4 bg-secondary rounded-lg border border-border"
+                      className="flex items-center gap-3 px-6 py-4 bg-secondary rounded-lg border border-border cursor-target"
                     >
                       <Trophy className="w-5 h-5 text-primary" />
                       <span className="font-orbitron text-black">{achievement}</span>

@@ -1,101 +1,112 @@
-import PlayerCard from "./PlayerCard";
+import { useState } from "react";
 import AnimatedSection from "../../@/components/AnimatedSection";
 import { useLanguage } from "../contexts/LanguageContext";
-
+import CircularGallery from "../../@/components/CircularGallery";
 
 const players = [
   {
-    id: 1,
     name: "Faker",
     realNameEn: "Lee Sang-hyeok",
     realNameKr: "이상혁",
-    roleEn: "Mid Laner",
-    roleKr: "미드 라이너",
+    role: "Mid Laner",
     game: "League of Legends",
-    image:
-      "https://i.pinimg.com/736x/4c/1e/07/4c1e079fce07ac7b376cadaaf7f6db59.jpg",
+    image: "/players/faker.jpg",
   },
   {
-    id: 2,
     name: "Gumayusi",
     realNameEn: "Lee Min-hyeong",
     realNameKr: "이민형",
-    roleEn: "Bot Laner",
-    roleKr: "원거리 딜러",
+    role: "Bot Laner",
     game: "League of Legends",
-    image:
-      "https://i.pinimg.com/1200x/52/95/07/529507c049c0f0279c8e593780a1d925.jpg",
+    image: "/players/gumayusi.jpg",
   },
   {
-    id: 3,
     name: "Keria",
     realNameEn: "Ryu Min-seok",
     realNameKr: "류민석",
-    roleEn: "Support",
-    roleKr: "서포터",
+    role: "Support",
     game: "League of Legends",
-    image:
-      "https://i.pinimg.com/1200x/a1/24/55/a124555e10f44a058dfeef0735a44111.jpg",
+    image: "/players/keria.jpg",
   },
   {
-    id: 4,
     name: "Zeus",
     realNameEn: "Choi Woo-je",
     realNameKr: "최우제",
-    roleEn: "Top Laner",
-    roleKr: "탑 라이너",
+    role: "Top Laner",
     game: "League of Legends",
-    image:
-      "https://i.pinimg.com/736x/62/7b/f1/627bf1a45cee18c1935b2e1c855474b6.jpg",
+    image: "/players/zeus.jpg",
   },
-
   {
-    id: 5,
     name: "Doran",
     realNameEn: "Choi Hyeon-jun",
     realNameKr: "최현준",
-    roleEn: "Top Laner",
-    roleKr: "탑 라이너",
+    role: "Top Laner",
     game: "League of Legends",
-    image:
-      "https://i.pinimg.com/1200x/a5/29/6c/a5296c91f20712f8e011f1f477eb4014.jpg",
+    image: "/players/doran.jpg",
   },
 ];
 
 export default function PlayersSection() {
-  const { t } = useLanguage();
+  const { language } = useLanguage();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const galleryItems = players.map(p => ({
+    image: p.image,
+    text: p.name,
+  }));
+
+  const activePlayer = players[activeIndex];
 
   return (
-    <section className="py-24  relative overflow-hidden bg-black text-white">
-      {/* Background Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-4xl opacity-30 pointer-events-none">
-        <div className="absolute inset-0" style={{ background: "var(--gradient-glow)" }} />
-      </div>
+    <section className="pt-24 bg-black text-white relative overflow-hidden">
+      <div className="container mx-auto px-4 relative z-10">
 
-      <div className="container mx-auto px-4 relative z-10 ">
-        <AnimatedSection className="text-center mb-16 ">
-          <span className="inline-block font-orbitron text-sm tracking-[0.2em]  mb-4">
-            {t("home.featured.subtitle")}
-          </span>
-          <h2 className="font-orbitron text-4xl md:text-5xl font-bold">
-            {t("home.featured")}
+        <AnimatedSection className="text-center mb-16">
+          <h2 className="font-orbitron text-4xl font-bold">
+            Featured Players
           </h2>
           <div className="red-line mx-auto mt-6" />
         </AnimatedSection>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mx-16">
-          {players.map((player, i) => (
-            <PlayerCard
-              key={player.id}
-              delay={i * 0.1}
-              {...player}
-              className={
-                i >= 3 ? "md:col-span-3 md:w-1/2 mx-auto" : ""
-              }
-            />
-          ))}
+        {/* INFO PANEL */}
+        <div className="mb-[-100px] flex justify-center">
+          <div className="
+            bg-black/70 backdrop-blur-md
+            border border-red-600
+            rounded-xl px-10 py-6
+            text-center
+            shadow-[0_0_40px_rgba(255,0,0,0.4)]
+            transition-all duration-500
+          ">
+            <h3 className="font-orbitron text-2xl text-red-500">
+              {activePlayer.name}
+            </h3>
+
+            <p className="text-sm opacity-80 mt-1">
+              {language === "en"
+                ? activePlayer.realNameEn
+                : activePlayer.realNameKr}
+            </p>
+
+            <p className="mt-3 text-xs tracking-widest uppercase opacity-70">
+              {activePlayer.game} — {activePlayer.role}
+            </p>
+          </div>
         </div>
+
+        {/* GALLERY */}
+        <div className="relative h-[600px]">
+          <CircularGallery
+            items={galleryItems}
+            bend={3}
+            borderRadius={0.08}
+            scrollEase={0.04}
+            onActiveChange={setActiveIndex}
+          />
+        </div>
+
+        
+
       </div>
     </section>
   );
