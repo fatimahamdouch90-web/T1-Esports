@@ -174,7 +174,7 @@ function Career() {
             >
               <div className="text-4xl mb-4 text-red-600">{item.icon}</div>
               <h2 className="text-5xl font-bold">
-                <CountUp end={item.number} duration={5} />
+                <CountUp end={item.number} duration={8} />
               </h2>
               <p className="mt-2 tracking-widest uppercase text-sm text-gray-400">
                 {item.title}
@@ -211,17 +211,12 @@ function Career() {
 
             {showFakerVideo && (
               <>
-                <iframe
-                  ref={fakerVideoRef}
-                  src="https://www.tiktok.com/embed/731987654321"
-                  className="absolute inset-0 w-full h-full rounded-lg z-10"
-                  allow="autoplay; encrypted-media"
-                />
+                <iframe className="absolute inset-0 w-[90vw] h-[500px] rounded-lg z-10" width="560" height="315" src="https://www.youtube.com/embed/c17-UDay6KY?si=tX85kY8HXaiw-0jO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
                 {/* CLOSE BUTTON */}
                 <button
                   onClick={handleCloseVideo}
-                  className="absolute top-3 right-3 z-20 bg-black/80 text-white w-9 h-9 rounded-full
+                  className="absolute top-3 right-[-55vw] z-20 bg-black/80 text-white w-9 h-9 rounded-full
                             hover:bg-red-600 transition"
                 >
                   ✕
