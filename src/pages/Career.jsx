@@ -240,8 +240,7 @@ function Career() {
               ref={textRef}
               className="mt-6 text-gray-300 leading-relaxed"
             >
-              Lee "Faker" Sang-hyeok is widely regarded as the greatest League of Legends
-              player of all time. Since joining T1 in 2013, he has defined excellence
+              Lee "Faker" Sang-hyeok is widely regarded as the greatest League of Legends player of all time. Since joining T1 in 2013, he has defined excellence
               through discipline, consistency, and unmatched competitive intelligence.
               More than trophies, Faker represents longevity, professionalism, and legacy.
             </p>
